@@ -1,0 +1,172 @@
+/* Hoja de estilos propia del Registro de Tareas (sustituye al CSS de la plantilla de Vite) */
+
+/* ---------- Base de la página ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+  color: #1f2933;
+  background: #e9edf2;
+}
+
+#root {
+  display: flex;
+  justify-content: center;
+  padding: 40px 16px;
+}
+
+/* ---------- Marco y panel ---------- */
+.notificationsFrame {
+  width: 100%;
+  max-width: 420px;
+}
+
+.panel {
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(31, 41, 51, 0.12);
+}
+
+/* ---------- Cabecera ---------- */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 20px;
+  background: #2f4858;
+  color: #ffffff;
+}
+
+.header h1 {
+  flex: 1;
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.header .searchInput {
+  width: 120px;
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  font: inherit;
+  font-size: 0.85rem;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.15);
+  transition: width 0.2s, background 0.2s;
+}
+
+.header .searchInput::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.header .searchInput:focus {
+  width: 160px;
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.header .searchIcon {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Icono de menú dibujado con los tres div de .menuIcon */
+.menuIcon {
+  position: relative;
+  width: 20px;
+  height: 16px;
+}
+
+.dashTop,
+.dashBottom {
+  position: absolute;
+  left: 0;
+  height: 2px;
+  border-radius: 1px;
+  background: #ffffff;
+}
+
+.dashTop {
+  top: 3px;
+  width: 20px;
+}
+
+.dashBottom {
+  bottom: 3px;
+  width: 13px;
+}
+
+.circle {
+  position: absolute;
+  right: 0;
+  bottom: 1px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f6ae2d;
+}
+
+/* ---------- Contenido: línea de tiempo ---------- */
+.content {
+  position: relative;
+  padding: 12px 20px 8px;
+}
+
+/* Línea vertical que une los avatares */
+.content .line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 44px;
+  width: 2px;
+  background: #dde3ea;
+}
+
+.item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  column-gap: 16px;
+  align-items: center;
+  padding: 12px 0;
+}
+
+.item + .item {
+  border-top: 1px solid #f0f3f6;
+}
+
+.avatar {
+  grid-row: span 2;
+}
+
+.avatar img {
+  display: block;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 0 2px #2f4858;
+}
+
+.time {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #86a5a6;
+}
+
+.item p {
+  margin: 2px 0 0;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
