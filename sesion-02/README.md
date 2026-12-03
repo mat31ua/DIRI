@@ -6,9 +6,9 @@ Reloj que muestra la hora, los minutos y los segundos actuales, con un botón pa
 
 | Componente | Props | Estado | Efectos |
 |---|---|---|---|
-| `Reloj` | – | `ahora` (Date actual) e `instantes` (lista guardada, inicializada desde `localStorage` con una función diferida) | `useEffect` con `setInterval` de 1000 ms que actualiza `ahora` (lo para con `clearInterval` al desmontarse) y `useEffect` que guarda `instantes` en `localStorage` cada vez que cambia |
+| `Reloj` | – | `ahora` (Date actual) e `instantes` (lista guardada, inicializada desde `localStorage` con una función diferida) | `useEffect` con `setInterval` de 1000 ms que actualiza `ahora` (lo para con `clearInterval` al desmontarse) y `useEffect` que guarda `instantes` en `localStorage` cada vez que cambia. `borrarInstante(id)` quita un instante creando una lista nueva con `filter` |
 | `HoraActual` | `hora`, `minutos`, `segundos` | – | – |
-| `ListaInstantes` | `instantes` | – | – |
+| `ListaInstantes` | `instantes`, `onBorrar` | – | – |
 
 `types.ts` tiene la interfaz `Instante` y la función `dosCifras` para mostrar `07` en vez de `7`.
 

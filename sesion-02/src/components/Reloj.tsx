@@ -41,6 +41,11 @@ const Reloj: React.FC = () => {
     setInstantes([...instantes, nuevo]);
   };
 
+  // Borra un instante: crea una lista nueva sin el instante con ese id (filter no modifica la original)
+  const borrarInstante = (id: number) => {
+    setInstantes(instantes.filter((instante) => instante.id !== id));
+  };
+
   return (
     <div className="reloj">
       <h1>Reloj</h1>
@@ -50,7 +55,7 @@ const Reloj: React.FC = () => {
         segundos={ahora.getSeconds()}
       />
       <button onClick={guardarInstante}>Guardar instante</button>
-      <ListaInstantes instantes={instantes} />
+      <ListaInstantes instantes={instantes} onBorrar={borrarInstante} />
     </div>
   );
 };
