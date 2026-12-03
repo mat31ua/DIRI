@@ -6,7 +6,7 @@ Reloj que muestra la hora, los minutos y los segundos actuales, con un botón pa
 
 | Componente | Props | Estado | Efectos |
 |---|---|---|---|
-| `Reloj` | – | `ahora` (Date actual) e `instantes` (lista guardada) | `useEffect` con `setInterval` de 1000 ms que actualiza `ahora`; lo para con `clearInterval` al desmontarse |
+| `Reloj` | – | `ahora` (Date actual) e `instantes` (lista guardada, inicializada desde `localStorage` con una función diferida) | `useEffect` con `setInterval` de 1000 ms que actualiza `ahora` (lo para con `clearInterval` al desmontarse) y `useEffect` que guarda `instantes` en `localStorage` cada vez que cambia |
 | `HoraActual` | `hora`, `minutos`, `segundos` | – | – |
 | `ListaInstantes` | `instantes` | – | – |
 

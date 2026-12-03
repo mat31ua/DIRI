@@ -6,8 +6,13 @@ import type { Instante } from './types';
 const Reloj: React.FC = () => {
   // Estado: la fecha y hora actual, que se actualiza cada segundo
   const [ahora, setAhora] = useState<Date>(new Date());
-  // Estado: la lista de instantes guardados con el botón
-  const [instantes, setInstantes] = useState<Instante[]>([]);
+  // Estado: la lista de instantes guardados con el botón.
+  // Se inicializa con una función (inicialización diferida): React solo la ejecuta
+  // en el primer render, para leer de localStorage los instantes guardados antes.
+  const [instantes, setInstantes] = useState<Instante[]>(() => {
+    const saved = localStorage.getItem('instants');
+    return saved ? JSON.parse(saved) : [];
+  });
 
   // Efecto: al montar el componente arranca un intervalo que cada 1000 ms guarda la hora nueva.
   // El array vacío [] hace que solo se ejecute una vez; la función que devuelve
@@ -19,6 +24,11 @@ const Reloj: React.FC = () => {
 
     return () => clearInterval(interval);
   }, []);
+
+  // Efecto: cada vez que cambia la lista de instantes, la guarda en localStorage
+  useEffect(() => {
+    localStorage.setItem('instants', JSON.stringify(instantes));
+  }, [instantes]);
 
   // Guarda el instante actual creando un array nuevo (no se usa push)
   const guardarInstante = () => {
