@@ -1,0 +1,86 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+  color: #1f2933;
+  background: #e9edf2;
+}
+
+#root {
+  display: flex;
+  justify-content: center;
+  padding: 40px 16px;
+}
+
+.reloj {
+  width: 100%;
+  max-width: 360px;
+  padding: 24px;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(31, 41, 51, 0.12);
+  text-align: center;
+}
+
+.reloj h1 {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #2f4858;
+}
+
+.horaActual {
+  margin: 8px 0 20px;
+  font-size: 3rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+.reloj button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 20px;
+  font: inherit;
+  font-weight: 600;
+  color: #ffffff;
+  background: #2f4858;
+  cursor: pointer;
+}
+
+.reloj button:hover {
+  background: #3d5d72;
+}
+
+.listaInstantes {
+  margin-top: 24px;
+  text-align: left;
+}
+
+.listaInstantes h2 {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+  color: #2f4858;
+}
+
+.listaInstantes ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.listaInstantes li {
+  padding: 8px 0;
+  border-top: 1px solid #edf0f3;
+  font-variant-numeric: tabular-nums;
+}
+
+.vacio {
+  margin-top: 24px;
+  font-size: 0.9rem;
+  color: #7b8794;
+}

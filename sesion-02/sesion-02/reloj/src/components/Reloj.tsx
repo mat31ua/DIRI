@@ -1,0 +1,48 @@
+import React, { useEffect, useState } from 'react';
+import HoraActual from './HoraActual';
+import ListaInstantes from './ListaInstantes';
+import type { Instante } from './types';
+
+const Reloj: React.FC = () => {
+  // Estado: la fecha y hora actual, que se actualiza cada segundo
+  const [ahora, setAhora] = useState<Date>(new Date());
+  // Estado: la lista de instantes guardados con el botón
+  const [instantes, setInstantes] = useState<Instante[]>([]);
+
+  // Efecto: al montar el componente arranca un intervalo que cada 1000 ms guarda la hora nueva.
+  // El array vacío [] hace que solo se ejecute una vez; la función que devuelve
+  // para el intervalo cuando el componente se desmonta.
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setAhora(new Date());
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  // Guarda el instante actual creando un array nuevo (no se usa push)
+  const guardarInstante = () => {
+    const nuevo: Instante = {
+      id: Date.now(),
+      hora: ahora.getHours(),
+      minutos: ahora.getMinutes(),
+      segundos: ahora.getSeconds(),
+    };
+    setInstantes([...instantes, nuevo]);
+  };
+
+  return (
+    <div className="reloj">
+      <h1>Reloj</h1>
+      <HoraActual
+        hora={ahora.getHours()}
+        minutos={ahora.getMinutes()}
+        segundos={ahora.getSeconds()}
+      />
+      <button onClick={guardarInstante}>Guardar instante</button>
+      <ListaInstantes instantes={instantes} />
+    </div>
+  );
+};
+
+export default Reloj;
