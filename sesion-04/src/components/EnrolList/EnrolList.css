@@ -1,0 +1,22 @@
+.enrolList {
+  margin-top: 24px;
+  padding: 8px 16px 16px;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(31, 41, 51, 0.08);
+}
+
+.enrolList .acciones {
+  display: flex;
+  gap: 12px;
+  font-size: 1.1rem;
+  color: #2f4858;
+}
+
+.enrolList .acciones svg {
+  cursor: pointer;
+}
+
+.enrolList .acciones svg:hover {
+  color: #c0392b;
+}

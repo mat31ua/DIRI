@@ -1,32 +1,28 @@
-# React + TypeScript + Vite
+# Sesión 04 – Aplicación de matriculación (CRUD)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Aplicación de la sesión 4 hecha con Vite + React + TypeScript, siguiendo las diapositivas: formulario (`EnrolmentForm`), lista (`EnrolList`, con `DetailsList` de FluentUI) y `App` como intermediario entre los dos, con alta, edición y borrado. Incluye CSS propio (parte opcional).
 
-Currently, two official plugins are available:
+Se usa React 18 porque `@fluentui/react` v8 no es compatible con React 19.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Estructura
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```
+src/
+├── entities/Student.ts                    -> tipo Student (id opcional)
+├── components/EnrolmentForm/              -> formulario de alta / edición (+ CSS)
+├── components/EnrolList/                  -> lista con acciones editar y borrar (+ CSS)
+└── App.tsx                                -> tipo de estudio, contadores y comunicación entre hermanos
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Cómo se comunican
+
+- **Alta:** el formulario crea un `Student` sin `id` y llama a `onStudentChanged`. App lo guarda en su estado `student` y se lo pasa a `EnrolList`, que le asigna un id con `uuid` y lo añade.
+- **Edición:** `EnrolList` llama a `onStudentEditing`. App guarda `editingStudent` y se lo pasa al formulario, que carga los datos y cambia el botón a "Actualizar". Al enviar, el `Student` lleva el `id`, y `EnrolList` lo busca y lo reemplaza.
+- **Borrado:** `EnrolList` quita el estudiante con `filter` y avisa a App con `onStudentRemoved` para restar del contador.
+
+## Ejecutar
+
+```bash
+npm install
+npm run dev
+```

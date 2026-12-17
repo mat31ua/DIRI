@@ -1,44 +1,97 @@
 import { useState } from 'react';
-import type { Matricula } from './types/Matricula';
-import FormularioMatricula from './components/FormularioMatricula';
-import ListaMatriculas from './components/ListaMatriculas';
+import type { ChangeEvent } from 'react';
+import './App.css';
+import EnrolmentForm from './components/EnrolmentForm/EnrolmentForm';
+import EnrolList from './components/EnrolList/EnrolList';
+import type { Student } from './entities/Student';
 
+// App hace de intermediario entre los dos componentes hermanos (EnrolmentForm y EnrolList)
 function App() {
-  const [matriculas, setMatriculas] = useState<Matricula[]>([]);
-  const [matriculaEditar, setMatriculaEditar] = useState<Matricula | null>(null);
+  const [program, setProgram] = useState('UG');
+  const [ugEnrolments, setUGEnrolments] = useState(0);
+  const [pgEnrolments, setPGEnrolments] = useState(0);
+  // Estudiante que el formulario acaba de crear o actualizar (se le pasa a la lista)
+  const [student, setStudent] = useState<Student>();
+  // Estudiante que la lista quiere editar (se le pasa al formulario)
+  const [editingStudent, setEditingStudent] = useState<Student>();
 
-  // El formulario nos devuelve los datos y aquí decidimos qué hacer con ellos:
-  // si la matrícula ya tiene id es que existe y se actualiza; si no, se crea
-  function guardar(matricula: Matricula) {
-    if (matricula.id) {
-      setMatriculas(matriculas.map((m) => (m.id === matricula.id ? matricula : m)));
+  const handleChangeEnrolments = (updateEnrolments: number) => {
+    if (program === 'UG') {
+      setUGEnrolments(updateEnrolments);
     } else {
-      setMatriculas([...matriculas, { ...matricula, id: Date.now() }]);
+      setPGEnrolments(updateEnrolments);
     }
-    setMatriculaEditar(null);
-  }
+  };
 
-  function borrar(id: number) {
-    setMatriculas(matriculas.filter((m) => m.id !== id));
-    if (matriculaEditar?.id === id) {
-      setMatriculaEditar(null);
+  const handleChangeProgram = (event: ChangeEvent<HTMLInputElement>) => {
+    setProgram(event.target.value);
+  };
+
+  const selectedEnrolments = (): number => {
+    return program === 'UG' ? ugEnrolments : pgEnrolments;
+  };
+
+  const handleStudentRemoved = (removed: Student): void => {
+    if (removed.program === 'UG') {
+      setUGEnrolments(ugEnrolments - 1);
+    } else {
+      setPGEnrolments(pgEnrolments - 1);
     }
-  }
+  };
+
+  // Al pulsar editar en la lista: marcamos sus estudios y se lo pasamos al formulario.
+  // Hacemos una copia para que el formulario reciba siempre un objeto nuevo
+  // (así funciona aunque se edite dos veces seguidas el mismo estudiante).
+  const handleStudentEditing = (selected: Student): void => {
+    setProgram(selected.program);
+    setEditingStudent({ ...selected });
+  };
 
   return (
-    <main className="app">
-      <h1>Matriculación</h1>
-      <FormularioMatricula
-        matriculaEditar={matriculaEditar}
-        onGuardar={guardar}
-        onCancelar={() => setMatriculaEditar(null)}
+    <div className="App">
+      <div className="programs">
+        <ul className="ulEnrol">
+          <li className="parentLabels">
+            <label>
+              <input
+                type="radio"
+                value="UG"
+                name="programGroup"
+                checked={program === 'UG'}
+                onChange={handleChangeProgram}
+              />
+              Grado
+            </label>
+            <label>
+              <input
+                type="radio"
+                value="PG"
+                name="programGroup"
+                checked={program === 'PG'}
+                onChange={handleChangeProgram}
+              />
+              Postgrado
+            </label>
+          </li>
+          <li>
+            Matriculaciones actuales ({program}): {selectedEnrolments()}
+          </li>
+        </ul>
+      </div>
+
+      <EnrolmentForm
+        chosenProgram={program}
+        onChangeEnrolments={handleChangeEnrolments}
+        currentEnrolments={selectedEnrolments()}
+        onStudentChanged={setStudent}
+        editingStudent={editingStudent}
       />
-      <ListaMatriculas
-        matriculas={matriculas}
-        onEditar={setMatriculaEditar}
-        onBorrar={borrar}
+      <EnrolList
+        student={student}
+        onStudentRemoved={handleStudentRemoved}
+        onStudentEditing={handleStudentEditing}
       />
-    </main>
+    </div>
   );
 }
 
